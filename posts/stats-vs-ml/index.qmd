@@ -1,0 +1,85 @@
+---
+title: "The Hidden Layer: How Statistics Shapes Machine Learning"
+author: "Shreya Kakachery"
+date: "2026-01-14"
+categories: [statistics, machine learning, data science]
+image: "thumbnail.png"
+---
+
+![The Hidden Layer. Artist: Shreya Kakachery. Idea Credit: Eduardo Rivera.](thumbnail.png)
+
+## Introduction: The Identity Crisis of Machine Learning
+
+If you walk into a Silicon Valley boardroom, you’ll hear about "Artificial Intelligence" and "Autonomous Agents." If you walk into a university statistics department, you’ll hear about "Stochastic Optimization" and "Multivariate Regression." For many students entering the Master of Data Science (MDS) program at UBC, especially those coming from a rigorous scientific background with a PhD in their field of specialization, the transition can feel intimidating.
+
+You might find yourself wondering, what exactly is machine learning? Is it something new that is creating a hype and taking the tech industry by the wave? You might be surprised to find out that machine learning is simply statistics rebranded to make it look more appealing. In a way, machine learning is just statistics wearing a mark, because terms like ‘machine learning’ and ‘artificial intelligence,’ ‘deep neural networks’ are much cooler and a lot less intimidating than plain old statistics. In fact, people will be surprised to find out that statistics forms the basis of the code machine learning principles. By peeling back the layers, we find that the "black box" of artificial intelligence is built on the same foundational pillars that have been used in research labs for decades. Understanding the connection between these two concepts is the ultimate cheat code to surviving the MDS program.
+
+
+## Concept 1: From Research Inference to Generalization
+
+In traditional scientific research, we care about drawing conclusions about the population. If you are a biologist, you collect a sample from your population of interest to make an educated guess about how a species behaves at large. This is Statistical Inference. We use $p$-values to ask: "How likely is it that this result is real, or is it just due to pure luck?"
+
+In Machine Learning, the goal shifts toward generalization. Just like in scientific research, machine learning involves collecting data to train a model and run analyses to derive insights about the real world. Instead of asking why a sample behaved a certain way, we want to build a model that can predict exactly how new, unseen data will behave.
+
+### Case Study: The Bacterial Growth Problem
+
+Imagine you are predicting bacterial growth based on temperature.
+
+- The Statistician’s Perspective: You want to know if temperature has a statistically significant effect on bacterial growth. You set a significance level alpha (often 0.05) and then check to see if your $p$-value falls below the threshold. You want to explain the relationship between bacterial growth and temperature if it is statistically significant.
+- The ML Engineer’s Perspective: You also want to know if temperature is related to bacterial growth, but you take a different approach to establish and predict this relationship. You don't care about the $p$-value as much as the Validation Error, which is how well your predicted values match the actual values. The “value” we care about is the amount of bacterial growth given a specific temperature. You want to know if the model, which was trained on Monday’s bacterial growth, can accurately predict Tuesday’s bacterial growth based on the temperature.
+
+The danger in both is the same: Overfitting. In stats, this is referred to as mining for $p$-values. Due to the alpha significance threshold, sometimes the result we see is actually purely out of luck rather than because that effect exists. In ML, building a model so complex that it memorizes the noise in your training set instead of learning the actual trend leads to overfitting, which generalizes poorly to new data because it cannot capture the real trend. Both fields are ultimately trying to separate the true meaningful signal from the noise.
+
+## Concept 2: The Geometry of Error (Residuals versus Loss)
+
+The bridge between general research analyses and ML is Ordinary Least Squares (OLS). In your first stats class, you learned to minimize the "sum of squared residuals." In ML, we call this a Loss Function.
+
+Mathematically, they are twins. Let’s look at the "L2 Loss" (Mean Squared Error) side-by-side:
+
+| Concept  | Statistical Equation                     | ML Loss Function (J)                                |
+|----------|------------------------------------------|-----------------------------------------------------|
+| Formula  | $\sum (y_i - \hat{y}_i)^2$                | $\frac{1}{n} \sum_{i=1}^n (y_i - f(x_i))^2$           |
+| Goal     | Find the Best Fit line                 | Minimize Cost or Loss                          |
+
+In statistics, we often solve this using a closed-form matrix equation ($X^TX\beta = X^Ty$). But in ML, where datasets have millions of rows, we use Gradient Descent. We take the derivative of that loss function and "step" down the slope until the error is minimized (as close as possible to zero).
+
+Beyond L2 Loss, ML introduces other loss functions like L1 Loss (Absolute Error) for robustness or Cross-Entropy for classification. But the main goal remains: define how "wrong" you are, and change your parameters to be "less wrong."
+
+## Concept 3: Trends, Tensors, and the Bias-Variance Tradeoff
+
+At its simplest level, every complex AI model is built upon the DNA of a simple slope equation: $y = mx + b$.Even a massive Neural Network is just a series of regressions. Each neuron takes inputs, multiplies them by weights (slopes), and adds a bias (intercept). The only new part is the activation function (like ReLU or Sigmoid) is added at the very end of the network. This allows the model to capture non-linear trends in the data. Not all trends are linear.
+
+### Handling the Tradeoff
+
+This is where the Bias-Variance Tradeoff comes in: the ultimate intersection of stats and ML.
+
+- **High Bias:** The model is too simple (like using a straight line for a curved trend). This is **underfitting**.
+
+- **High Variance:** The model is too sensitive to small fluctuations (memorizing the noise). This is **overfitting**.
+
+To solve this, we use Regularization (Lasso or Ridge). From a statistics perspective, this step  penalizes regression. From a machine learning perspective, this step constrains weights to prevent overfitting. The math is the same, and we are solving the same problem of trying to balance the tradeoff between bias and variance.
+
+## Why Should an MDS Student Care?
+
+Besides computer science and engineering, people enter the MDS program from various other fields, such as economics, biological sciences, environmental studies, and many more. For those who do not have a strong foundation in computer science concepts, it is beneficial to look for connections between what they already do know and make connections with it. This will help them understand these new concepts. Here are three reasons to convince you further:
+
+Debugging: When your Python script crashes or your model accuracy is 50%, you shouldn't just take a guess or feel lost. If you understand the stats that’s working behind the scenes, you can check for multicollinearity or non-normal residuals to find the root cause.
+
+Confidence: "Explain the difference between L1 and L2 regularization" is a standard interview question. If you can explain it as "penalizing the absolute values of coefficients to encourage sparsity," you show you aren't just a coder, you understand the deeper workings of these algorithms. Interviewers look for a deep understanding of the material instead of just coding experience, since anyone can code in the age of LLMs. You can stand out by confidently conversing about machine learning concepts.
+
+Application over Automation: Anyone can run `model.fit()` on the data, but only a true data scientist understands why the model is fitting the way it does. Understanding the “why” helps you implement these machine learning algorithms with increased efficiency and accuracy. 
+
+## Conclusion: Break the Language Barrier
+
+The "Hidden Layer" of machine learning isn't really a mystery. It has a foundation of statistical principles that have been refined over centuries. Whether you call it a weight or a coefficient, a loss function or a residual, you are doing the same work: seeking truth in noisy data.
+
+For those of us in the MDS program, the goal isn't to forget our roots, but to translate them into new, more powerful tools of the decade. Don't let the jargon intimidate you. You've been a data scientist all along.
+
+
+| Research / Stats Term     | ML / Tech Equivalent   | Simple Definition                                               |
+|---------------------------|------------------------|-----------------------------------------------------------------|
+| Independent Variable      | Feature / Input        | The information used to make a prediction.                      |
+| Dependent Variable        | Target / Label         | The outcome you are trying to predict.                          |
+| Parameter Estimation      | Training / Learning    | Tuning the model until it matches the data.                     |
+| Regularization            | Penalty Term           | Adding a “tax” on complex models to keep them simple.           |
+| Inference                 | Prediction             | Using known data to say something about the unknown.            |
