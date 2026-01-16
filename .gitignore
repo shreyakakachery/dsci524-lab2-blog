@@ -1,0 +1,10 @@
+# Quarto internal folders
+/.quarto/
+/_site/
+/_freeze/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+.vscode
